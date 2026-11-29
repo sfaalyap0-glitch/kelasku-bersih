@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KelasKu Bersih & Rapi</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #fdf6e3; color: #333; margin: 0; padding: 20px; text-align: center; }
+        header { background-color: #2e7d32; color: white; padding: 20px; font-size: 24px; font-weight: bold; border-radius: 8px; }
+        .container { max-width: 500px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .btn { display: block; width: 100%; padding: 12px; margin: 10px 0; font-size: 16px; font-weight: bold; color: white; border: none; border-radius: 6px; cursor: pointer; }
+        .btn-green { background-color: #2e7d32; }
+        .btn-blue { background-color: #1565c0; }
+        .btn-brown { background-color: #6d4c41; }
+        .hidden { display: none; }
+        input, select { width: 90%; padding: 10px; margin: 10px 0; font-size: 16px; }
+        .result { margin-top: 15px; padding: 10px; font-weight: bold; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<header>🏫 KelasKu Bersih & Rapi</header>
+
+<div id="menu" class="container">
+    <h2>Menu Utama</h2>
+    <button class="btn btn-green" onclick="buka('kalkulator')">🧮 Kalkulator Biaya Perbaikan</button>
+    <button class="btn btn-blue" onclick="buka('kuis')">🎯 Kuis Kepedulian Kelas</button>
+</div>
+
+<div id="kalkulator" class="container hidden">
+    <button class="btn btn-brown" onclick="buka('menu')">← Kembali</button>
+    <h2>Kalkulator Perbaikan</h2>
+    <select id="barang">
+        <option value="15000">Kursi Rusak (Rp 15.000 / unit)</option>
+        <option value="35000">Meja Rusak (Rp 35.000 / unit)</option>
+    </select>
+    <input type="number" id="jumlah" placeholder="Jumlah barang" min="1">
+    <button class="btn btn-green" onclick="hitung()">Hitung Biaya</button>
+    <div id="hasil-hitung" class="result"></div>
+</div>
+
+<div id="kuis" class="container hidden">
+    <button class="btn btn-brown" onclick="buka('menu')">← Kembali</button>
+    <h2>Kuis Kepedulian</h2>
+    <p>Apa tindakan pertama jika melihat kursi goyang?</p>
+    <button class="btn btn-blue" onclick="jawab('A')">A. Biarkan saja</button>
+    <button class="btn btn-blue" onclick="jawab('B')">B. Lapor pengurus kelas</button>
+    <div id="hasil-kuis" class="result"></div>
+</div>
+
+<script>
+    function buka(id) {
+        document.getElementById('menu').classList.add('hidden');
+        document.getElementById('kalkulator').classList.add('hidden');
+        document.getElementById('kuis').classList.add('hidden');
+        document.getElementById(id).classList.remove('hidden');
+    }
+    function hitung() {
+        let h = document.getElementById('barang').value;
+        let j = document.getElementById('jumlah').value;
+        let res = document.getElementById('hasil-hitung');
+        if(j > 0) {
+            let total = h * j;
+            res.style.background = "#d4edda";
+            res.innerHTML = "Total Biaya: Rp " + total.toLocaleString('id-ID');
+        } else {
+            res.style.background = "#f8d7da";
+            res.innerHTML = "Masukkan jumlah yang benar!";
+        }
+    }
+    function jawab(p) {
+        let res = document.getElementById('hasil-kuis');
+        if(p === 'B') {
+            res.style.background = "#d4edda";
+            res.innerHTML = "🎉 BENAR! Kamu siswa yang peduli.";
+        } else {
+            res.style.background = "#f8d7da";
+            res.innerHTML = "❌ SALAH. Sebaiknya segera lapor.";
+        }
+    }
+</script>
+
+</body>
+</html>
